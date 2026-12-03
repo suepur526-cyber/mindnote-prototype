@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自助练习 · MINDNOTE 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="practice">
+<div class="proto">交互原型 · <b>MINDNOTE 心理知识问答</b> · 数据为示例，可随意点击 <a href="index.html">原型目录</a></div>
+<div class="topbar">
+  <a class="brand" href="home.html">MINDNOTE</a>
+  <nav class="nav"><a href="chat.html" data-nav="chat">问答</a><a href="kb.html" data-nav="kb">知识库</a><a href="practice.html" data-nav="practice">自助练习</a><a href="help.html" data-nav="help">求助与转介</a><a href="me.html" data-nav="me">我的</a></nav>
+  <div class="user"><span class="avatar">田</span><span>student</span></div>
+</div>
+<div class="page">
+  <div class="row between" style="margin-bottom:16px">
+    <div><div class="h-sec">自助练习 · 七步思维记录</div>
+      <div class="h-sub">这是自助练习工具，不是治疗。填写的原文默认不保存。</div></div>
+    <a class="btn btn-sm" href="me.html">先看看我的记录</a>
+  </div>
+
+  <div class="steps"><i class="done"></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <div class="card prac">
+    <div class="cr" id="crumb">第 1 步 · 情境</div>
+    <h2 id="q">刚才发生了什么？只写事实：时间、地点、谁在场。</h2>
+    <div class="scale" id="scale" style="display:none">
+      <b>0</b><b>1</b><b>2</b><b>3</b><b>4</b><b>5</b><b>6</b><b>7</b><b>8</b><b>9</b><b>10</b>
+    </div>
+    <textarea class="textarea" id="ans" placeholder="把你的这一句写在这里（可不填）"></textarea>
+    <div class="row" style="margin-top:16px">
+      <button class="btn" onclick="toast('已中止，本次内容不会保存')">中止本次练习</button>
+      <div style="flex:1"></div>
+      <button class="btn" id="skip">跳过这一步</button>
+      <button class="btn btn-primary" id="next">下一步</button>
+    </div>
+  </div>
+
+  <div class="card card-pad" style="margin-top:14px">
+    <div class="tiny" style="font-weight:700;margin-bottom:6px">这一步在做什么</div>
+    <ul class="hints" id="hints"><li>不评价，只描述</li><li>越具体越好</li></ul>
+  </div>
+</div>
+<div class="toast"></div><script src="assets/app.js"></script><script>
+(function(){
+  var total = 7, step = 1;
+  var titles = ['情境','自动想法','情绪','支持证据','反对证据','更平衡的想法','小步行动'];
+  var crumb = document.getElementById('crumb');
+  var q = document.getElementById('q');
+  var hints = document.getElementById('hints');
+  var bars = document.querySelectorAll('.steps i');
+  var next = document.getElementById('next');
+  var skip = document.getElementById('skip');
+  var scale = document.getElementById('scale');
+  var ta = document.getElementById('ans');
+
+  var Q = [
+    ['刚才发生了什么？只写事实：时间、地点、谁在场。', ['不评价，只描述','越具体越好']],
+    ['当时你脑子里第一个冒出来的念头是什么？', ['用原话写出来','不用修饰']],
+    ['那个想法出现时，情绪有多强？', ['0–10 打分','不用纠结，凭直觉']],
+    ['有哪些事实支持这个想法？', ['只写别人也能看到的事实','不写感觉']],
+    ['有哪些事实不支持这个想法？', ['想不出来也可以跳过','小事也算']]
+  ];
+
+  function render(){
+    crumb.textContent = '第 ' + step + ' 步 · ' + titles[step-1];
+    if(step <= 5){
+      q.textContent = Q[step-1][0];
+      hints.innerHTML = Q[step-1][1].map(function(t){ return '<li>'+t+'</li>'; }).join('');
+    } else if(step === 6){
+      q.textContent = '把两边证据放在一起，换一种更平衡的说法。';
+      hints.innerHTML = '<li>不要求积极，只要求更准确</li><li>像对朋友说话那样</li>';
+    } else {
+      q.textContent = '接下来 24 小时，你愿意做的一小步是什么？';
+      hints.innerHTML = '<li>小到不会失败</li><li>写清时间和地点</li>';
+    }
+    scale.style.display = (step === 3) ? 'flex' : 'none';
+    bars.forEach(function(b,i){ b.className = (i < step) ? 'done' : ''; });
+    next.textContent = (step === total) ? '完成' : '下一步';
+  }
+
+  if(scale){
+    scale.querySelectorAll('b').forEach(function(b){
+      b.onclick = function(){
+        scale.querySelectorAll('b').forEach(function(x){ x.classList.remove('on'); });
+        b.classList.add('on');
+      };
+    });
+  }
+
+  if(next){
+    next.onclick = function(){
+      if(step === total){ toast('已保存到我的记录，可在「我的记录」查看情绪曲线'); 
+        setTimeout(function(){ location.href='records.html'; }, 900); return; }
+      step = Math.min(total, step + 1); ta.value=''; render();
+    };
+  }
+  if(skip){ skip.onclick = function(){ step = Math.min(total, step + 1); ta.value=''; render(); }; }
+  render();
+})();
+</script></body></html>

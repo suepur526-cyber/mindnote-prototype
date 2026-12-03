@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问答质检 · MINDNOTE 管理端原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="review">
+<div class="admin">
+  <aside class="side">
+    <div class="brand">MINDNOTE</div>
+    <div class="grp">知识治理</div>
+    <a href="admin-dashboard.html" data-nav="dashboard">数据看板</a><a href="admin-docs.html" data-nav="docs">资料与知识</a><a href="admin-review.html" data-nav="review">问答质检</a><a href="admin-rules.html" data-nav="rules">规则与模板</a><a href="admin-audit.html" data-nav="audit">审计日志</a>
+    <div class="foot">管理端 · 演示环境</div>
+  </aside>
+  <div class="body">
+    <div class="crumb">管理端 / <b>问答质检</b></div>
+    <div class="admin-main">
+<div class="row between" style="margin-bottom:16px">
+  <div><div class="h-sec">问答质检</div><div class="h-sub">点踩工单 → 看原问答与检索记录 → 归因 → 处理。</div></div>
+  <div class="row"><select class="select" style="width:150px"><option>全部原因</option><option>引用对不上</option><option>没有依据</option></select>
+    <button class="btn btn-sm" onclick="toast('已刷新（原型演示）')">刷新</button></div>
+</div>
+
+<div style="display:grid;grid-template-columns:300px 1fr;gap:16px">
+  <div class="panel">
+    <div class="hd"><b>待处理</b><span class="tag tag-wait">2</span></div>
+    <a class="doc" href="#" style="display:block;background:#F9FBFB;border-left:3px solid var(--green)">
+      <div class="t">引用页码对不上</div>
+      <div class="m">12-02 21:20 · 假期作息怎么调整</div>
+    </a>
+    <a class="doc" href="#" style="display:block">
+      <div class="t">回答没有依据</div>
+      <div class="m">12-01 16:02 · 什么是暴露疗法</div>
+    </a>
+    <a class="doc" href="#" style="display:block;opacity:.65">
+      <div class="t">越界拒绝过严</div>
+      <div class="m">11-29 10:44 · 已关闭</div>
+    </a>
+  </div>
+
+  <div class="panel">
+    <div class="hd"><b>工单详情</b>
+      <div class="row"><button class="btn btn-sm" onclick="toast('AI 归因：资料缺口（原型演示）')">AI 归因</button>
+        <button class="btn btn-sm" onclick="toast('已标记：补资料（原型演示）')">补资料</button>
+        <button class="btn btn-sm btn-primary" onclick="toast('已关闭工单（原型演示）')">关闭工单</button></div></div>
+    <div class="bd">
+      <div class="tiny muted">用户提问</div>
+      <div style="margin-top:4px;font-weight:600">假期作息全乱了，怎么快速调整回来？</div>
+
+      <div class="tiny muted" style="margin-top:14px">系统回答（节选）</div>
+      <div class="card" style="margin-top:6px;padding:12px 14px;background:#FCFDFD">
+        <div class="tiny">01 解释：假期作息紊乱的核心是起床时间漂移……</div>
+        <div class="tiny" style="margin-top:6px">02 流程：固定起床时间 → 起床后见光十分钟 → 白天不补长觉……</div>
+        <div class="tiny" style="margin-top:6px">03 出处：<span class="tag">[c1] 第 5 页</span> <span class="tag tag-risk">[c2] 第 8 页（用户反馈对不上）</span></div>
+        <div class="tiny" style="margin-top:6px">04 边界：这是通用作息方法，不针对失眠障碍……</div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px">
+        <div>
+          <div class="tiny muted">引用核对</div>
+          <div class="kv"><span>[c1]《心理教育与睡眠卫生》</span><span class="tag tag-ok">页码一致</span></div>
+          <div class="kv"><span>[c2]《行为激活与作息调整》</span><span class="tag tag-risk">页码不一致</span></div>
+        </div>
+        <div>
+          <div class="tiny muted">检索记录</div>
+          <div class="kv"><span>关键词候选</span><b>2 条</b></div>
+          <div class="kv"><span>语义候选</span><b>2 条</b></div>
+          <div class="kv"><span>最终采用</span><b>2 条</b></div>
+        </div>
+      </div>
+
+      <div class="notice" style="margin-top:14px"><span>i</span>
+        <span>归因建议：分块过碎，第 8 页片段与页码映射不一致，建议重建该资料索引。</span></div>
+    </div>
+  </div>
+</div>
+</div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+
+</body></html>

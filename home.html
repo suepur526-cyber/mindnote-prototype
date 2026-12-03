@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>首页 · MINDNOTE 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="home">
+<div class="proto">交互原型 · <b>MINDNOTE 心理知识问答</b> · 数据为示例，可随意点击 <a href="index.html">原型目录</a></div>
+<div class="topbar">
+  <a class="brand" href="home.html">MINDNOTE</a>
+  <nav class="nav"><a href="chat.html" data-nav="chat">问答</a><a href="kb.html" data-nav="kb">知识库</a><a href="practice.html" data-nav="practice">自助练习</a><a href="help.html" data-nav="help">求助与转介</a><a href="me.html" data-nav="me">我的</a></nav>
+  <div class="user"><span class="avatar">田</span><span>student</span></div>
+</div>
+<div class="page page-wide">
+  <div class="hero">
+    <div class="card hero-main">
+      <span class="kicker">心理知识问答</span>
+      <h1>有困扰，先聊清楚</h1>
+      <p class="lead">说出你现在的情况，系统会先回应情绪，再解释可能的原因、给出能做的两步，并标明每句话的出处。
+        它只讲知识，不做诊断、不开药、不做治疗方案。</p>
+      <div class="row" style="margin-top:24px">
+        <a class="btn btn-primary btn-lg" href="chat.html">开始对话</a>
+        <a class="btn btn-lg" href="kb.html">浏览知识库</a>
+      </div>
+      <div class="tiny muted" style="margin-top:18px">今日剩余额度 12 次 · 数据只存在本机</div>
+    </div>
+    <div class="card faq">
+      <div class="hd"><b>大家常问</b><span class="tiny muted">点一条直接问</span></div>
+      <a href="chat.html" data-ask="最近总是睡不着，白天没精神">最近总是睡不着，白天没精神 <span class="ch">›</span></a>
+      <a href="chat.html" data-ask="一想到开会就心慌，怎么办">一想到开会就心慌，怎么办 <span class="ch">›</span></a>
+      <a href="chat.html" data-ask="什么是认知行为治疗">什么是认知行为治疗 <span class="ch">›</span></a>
+      <a href="chat.html" data-ask="总觉得是自己不够好">总觉得是自己不够好 <span class="ch">›</span></a>
+      <a href="help.html">什么时候该去看心理医生 <span class="ch">›</span></a>
+    </div>
+  </div>
+
+  <div class="three">
+    <a class="card tcard" href="chat.html">
+      <div class="n">问答</div>
+      <div class="d">描述困扰或直接提问，得到有出处的回答</div>
+      <div class="go">进入问答 →</div>
+    </a>
+    <a class="card tcard" href="kb.html">
+      <div class="n">知识库</div>
+      <div class="d">按主题读资料原文，看到章节和页码</div>
+      <div class="go">进入知识库 →</div>
+    </a>
+    <a class="card tcard" href="practice.html">
+      <div class="n">自助练习</div>
+      <div class="d">七步把一件事写清楚，默认不保存原文</div>
+      <div class="go">开始练习 →</div>
+    </a>
+  </div>
+
+  <div class="notice" style="margin-top:20px">
+    <span>⚠</span>
+    <span>如果你现在有伤害自己的念头，请先看 <a href="help.html" style="text-decoration:underline">求助与转介</a>：12356 · 120 / 110 · 校心理中心。</span>
+  </div>
+</div>
+<div class="toast"></div><script src="assets/app.js"></script></body></html>

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>注册 · MINDNOTE 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="login">
+<div class="proto">交互原型 · <b>MINDNOTE 心理知识问答</b> · 数据为示例，可随意点击 <a href="index.html">原型目录</a></div>
+<div class="topbar">
+  <a class="brand" href="home.html">MINDNOTE</a>
+  <nav class="nav"><a href="chat.html" data-nav="chat">问答</a><a href="kb.html" data-nav="kb">知识库</a><a href="practice.html" data-nav="practice">自助练习</a><a href="help.html" data-nav="help">求助与转介</a><a href="me.html" data-nav="me">我的</a></nav>
+  <div class="user"><span class="avatar">田</span><span>student</span></div>
+</div>
+<div class="page">
+  <div class="h-sec" style="font-size:22px">注册</div>
+  <div class="h-sub">注册后即可提问、做练习；不填手机号，也不采集身份信息。</div>
+  <div class="card card-pad" style="margin-top:16px;max-width:560px">
+    <div class="label">账号</div><input class="input" placeholder="4–20 位字母或数字">
+    <div class="label" style="margin-top:12px">口令</div><input class="input" type="password" placeholder="至少 8 位">
+    <div class="label" style="margin-top:12px">确认口令</div><input class="input" type="password">
+    <label class="row" style="margin-top:14px;align-items:flex-start">
+      <input type="checkbox" checked style="margin-top:4px">
+      <span class="tiny muted">我已阅读并同意《使用边界与隐私说明》：本系统只提供心理知识解释，不提供诊断与治疗。</span>
+    </label>
+    <button class="btn btn-primary btn-lg" style="width:100%;margin-top:16px"
+      onclick="toast('注册成功（原型演示）');setTimeout(function(){location.href='home.html'},700)">注册并进入</button>
+    <div class="tiny muted" style="margin-top:12px">已有账号？<a href="login.html" style="color:var(--green-d)">去登录</a></div>
+  </div>
+</div>
+<div class="toast"></div><script src="assets/app.js"></script></body></html>

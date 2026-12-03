@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资料与知识 / 新建 · MINDNOTE 管理端原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="docs">
+<div class="admin">
+  <aside class="side">
+    <div class="brand">MINDNOTE</div>
+    <div class="grp">知识治理</div>
+    <a href="admin-dashboard.html" data-nav="dashboard">数据看板</a><a href="admin-docs.html" data-nav="docs">资料与知识</a><a href="admin-review.html" data-nav="review">问答质检</a><a href="admin-rules.html" data-nav="rules">规则与模板</a><a href="admin-audit.html" data-nav="audit">审计日志</a>
+    <div class="foot">管理端 · 演示环境</div>
+  </aside>
+  <div class="body">
+    <div class="crumb">管理端 / <b>资料与知识 / 登记新资料</b></div>
+    <div class="admin-main">
+<div class="row between" style="margin-bottom:16px">
+  <div><div class="h-sec">登记新资料</div><div class="h-sub">先登记元信息，再上传文件；解析后进入审核队列。</div></div>
+  <a class="btn btn-sm" href="admin-docs.html">返回列表</a>
+</div>
+
+<div class="panel">
+  <div class="bd">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+      <div><div class="label">资料标题</div><input class="input" placeholder="例如：睡前放松练习：渐进式肌肉放松"></div>
+      <div><div class="label">来源机构</div><input class="input" placeholder="例如：高校心理健康教育中心"></div>
+      <div><div class="label">来源链接</div><input class="input" placeholder="https://"></div>
+      <div><div class="label">主题</div>
+        <select class="select"><option>原理</option><option>方法</option><option>练习</option><option>边界与转介</option></select></div>
+    </div>
+    <div class="label" style="margin-top:16px">适用范围</div>
+    <input class="input" placeholder="例如：睡前放松与身体调节；不替代睡眠门诊评估">
+    <div class="label" style="margin-top:16px">文件</div>
+    <div class="card card-pad" style="border-style:dashed;text-align:center;color:var(--ink-2)">
+      把 PDF / DOCX / TXT 拖到这里，或 <button class="btn btn-sm" onclick="toast('选择文件（原型演示）')">选择文件</button>
+      <div class="tiny" style="margin-top:6px">单个文件不超过 20 MB</div>
+    </div>
+    <div class="row" style="margin-top:18px">
+      <button class="btn btn-primary" onclick="toast('已提交，进入解析与审核队列');setTimeout(function(){location.href='admin-docs.html'},800)">提交并解析</button>
+      <button class="btn" onclick="toast('已保存为草稿（原型演示）')">存草稿</button>
+    </div>
+  </div>
+</div>
+
+<div class="notice" style="margin-top:16px"><span>i</span>
+  <span>解析会自动抽取文字、按章节切块、生成页码；失败可以重试并查看原因。</span></div>
+</div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+
+</body></html>

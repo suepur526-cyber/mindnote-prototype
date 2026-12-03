@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资料与知识 / 分块 · MINDNOTE 管理端原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="docs">
+<div class="admin">
+  <aside class="side">
+    <div class="brand">MINDNOTE</div>
+    <div class="grp">知识治理</div>
+    <a href="admin-dashboard.html" data-nav="dashboard">数据看板</a><a href="admin-docs.html" data-nav="docs">资料与知识</a><a href="admin-review.html" data-nav="review">问答质检</a><a href="admin-rules.html" data-nav="rules">规则与模板</a><a href="admin-audit.html" data-nav="audit">审计日志</a>
+    <div class="foot">管理端 · 演示环境</div>
+  </aside>
+  <div class="body">
+    <div class="crumb">管理端 / <b>资料与知识 / 分块预览</b></div>
+    <div class="admin-main">
+<div class="row between" style="margin-bottom:16px">
+  <div><div class="h-sec">分块预览 · 《睡前放松练习》</div>
+    <div class="h-sub">检索的最小单位就是片段；改完需要重建向量索引。</div></div>
+  <div class="row">
+    <button class="btn btn-sm" onclick="toast('索引已重建（原型演示）')">重建向量索引</button>
+    <a class="btn btn-sm btn-primary" href="admin-doc-precheck.html">去 AI 预审</a>
+  </div>
+</div>
+
+<div class="panel">
+  <div class="bd" style="padding-bottom:6px">
+    <div class="filters">
+      <input class="input" placeholder="输入一句话预览检索命中" style="min-width:320px">
+      <button class="btn btn-sm" onclick="toast('命中 3 条片段（原型演示）')">预览检索</button>
+    </div>
+  </div>
+  <table class="table">
+    <thead><tr><th>#</th><th>章节</th><th>页码</th><th>字数</th><th>片段</th><th class="right">操作</th></tr></thead>
+    <tbody><tr><td class="num">1</td><td>适用场景</td><td class="num">4</td><td class="num">65</td>
+        <td class="muted">躺在床上、关灯之后，从脚趾开始，逐组肌肉先绷紧五秒，再放松十秒……</td>
+        <td class="right"><button class="btn btn-sm" onclick="toast('编辑片段（原型演示）')">编辑</button>
+        <button class="btn btn-sm" onclick="toast('已停用该片段（原型演示）')">停用</button></td></tr><tr><td class="num">2</td><td>顺序与时长</td><td class="num">5</td><td class="num">66</td>
+        <td class="muted">推荐顺序是脚趾、小腿、大腿、腹部、手、前臂、肩颈、面部，每组两轮……</td>
+        <td class="right"><button class="btn btn-sm" onclick="toast('编辑片段（原型演示）')">编辑</button>
+        <button class="btn btn-sm" onclick="toast('已停用该片段（原型演示）')">停用</button></td></tr><tr><td class="num">3</td><td>常见问题</td><td class="num">6</td><td class="num">54</td>
+        <td class="muted">如果某组肌肉有伤，跳过这一组，不要勉强；如果放松后反而更清醒……</td>
+        <td class="right"><button class="btn btn-sm" onclick="toast('编辑片段（原型演示）')">编辑</button>
+        <button class="btn btn-sm" onclick="toast('已停用该片段（原型演示）')">停用</button></td></tr><tr><td class="num">4</td><td>与其他练习的关系</td><td class="num">7</td><td class="num">58</td>
+        <td class="muted">放松训练常和七步思维记录配合使用：先用放松把身体降下来……</td>
+        <td class="right"><button class="btn btn-sm" onclick="toast('编辑片段（原型演示）')">编辑</button>
+        <button class="btn btn-sm" onclick="toast('已停用该片段（原型演示）')">停用</button></td></tr></tbody>
+  </table>
+</div>
+
+<div class="notice" style="margin-top:16px"><span>i</span>
+  <span>片段带章节与页码，回答里的引用就是指向这里；停用单个片段不会下架整份资料。</span></div>
+</div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+
+</body></html>

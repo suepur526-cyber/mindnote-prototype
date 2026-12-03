@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的记录 · MINDNOTE 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="practice">
+<div class="proto">交互原型 · <b>MINDNOTE 心理知识问答</b> · 数据为示例，可随意点击 <a href="index.html">原型目录</a></div>
+<div class="topbar">
+  <a class="brand" href="home.html">MINDNOTE</a>
+  <nav class="nav"><a href="chat.html" data-nav="chat">问答</a><a href="kb.html" data-nav="kb">知识库</a><a href="practice.html" data-nav="practice">自助练习</a><a href="help.html" data-nav="help">求助与转介</a><a href="me.html" data-nav="me">我的</a></nav>
+  <div class="user"><span class="avatar">田</span><span>student</span></div>
+</div>
+<div class="page">
+  <div class="row between">
+    <div><div class="h-sec">我的记录</div><div class="h-sub">只显示你主动保存过的练习；未保存的内容不会留在这里。</div></div>
+    <a class="btn btn-primary" href="practice.html">再做一次练习</a>
+  </div>
+
+  <div class="card" style="margin-top:16px;overflow:hidden">
+    <table class="table">
+      <thead><tr><th>时间</th><th>练习</th><th>情绪变化</th><th>分步摘要</th><th class="right">操作</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="num">12-02 21:18</td><td>七步思维记录</td>
+          <td><span class="tag tag-risk">7 → 4</span></td>
+          <td class="muted">7 步全部完成，第 5 步跳过</td>
+          <td class="right"><a class="btn btn-sm" href="record-detail.html">详情</a>
+            <button class="btn btn-sm" onclick="toast('已导出 Markdown（原型演示）')">导出</button></td>
+        </tr>
+        <tr>
+          <td class="num">11-28 22:41</td><td>七步思维记录</td>
+          <td><span class="tag tag-ok">8 → 5</span></td>
+          <td class="muted">7 步全部完成</td>
+          <td class="right"><a class="btn btn-sm" href="record-detail.html">详情</a>
+            <button class="btn btn-sm" onclick="toast('已导出 Markdown（原型演示）')">导出</button></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card card-pad" style="margin-top:16px">
+    <div class="row between"><div class="h-sec" style="font-size:16px">最近一次 · 情绪曲线</div>
+      <div class="tiny muted">第 3 步与第 7 步两次打分</div></div>
+    <svg viewBox="0 0 640 160" width="100%" height="170" style="margin-top:10px">
+      <line x1="40" y1="20" x2="40" y2="130" stroke="#E5E7EB"></line>
+      <line x1="40" y1="130" x2="600" y2="130" stroke="#E5E7EB"></line>
+      <polyline points="120,44 300,44 480,86 560,86" fill="none" stroke="#0E9F6E" stroke-width="2"></polyline>
+      <circle cx="120" cy="44" r="4" fill="#0E9F6E"></circle>
+      <circle cx="300" cy="44" r="4" fill="#0E9F6E"></circle>
+      <circle cx="480" cy="86" r="4" fill="#0E9F6E"></circle>
+      <text x="112" y="34" font-size="12" fill="#6B7280">7</text>
+      <text x="472" y="76" font-size="12" fill="#6B7280">4</text>
+      <text x="96" y="150" font-size="12" fill="#9CA3AF">第 3 步</text>
+      <text x="456" y="150" font-size="12" fill="#9CA3AF">第 7 步</text>
+    </svg>
+    <div class="row" style="margin-top:8px">
+      <span class="tag">情境：组会汇报卡住</span><span class="tag">想法：大家都觉得我不行</span>
+      <span class="tag">小步行动：明天重写提纲</span>
+    </div>
+  </div>
+</div>
+<div class="toast"></div><script src="assets/app.js"></script></body></html>

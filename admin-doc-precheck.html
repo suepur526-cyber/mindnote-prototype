@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资料与知识 / 预审 · MINDNOTE 管理端原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="docs">
+<div class="admin">
+  <aside class="side">
+    <div class="brand">MINDNOTE</div>
+    <div class="grp">知识治理</div>
+    <a href="admin-dashboard.html" data-nav="dashboard">数据看板</a><a href="admin-docs.html" data-nav="docs">资料与知识</a><a href="admin-review.html" data-nav="review">问答质检</a><a href="admin-rules.html" data-nav="rules">规则与模板</a><a href="admin-audit.html" data-nav="audit">审计日志</a>
+    <div class="foot">管理端 · 演示环境</div>
+  </aside>
+  <div class="body">
+    <div class="crumb">管理端 / <b>资料与知识 / AI 预审</b></div>
+    <div class="admin-main">
+<div class="row between" style="margin-bottom:16px">
+  <div><div class="h-sec">AI 预审 · 《睡前放松练习》</div>
+    <div class="h-sub">四项全部通过才能发布；发布后旧版本自动停用但保留。</div></div>
+  <div class="row">
+    <button class="btn btn-sm" onclick="toast('已驳回，退回修改（原型演示）')">驳回</button>
+    <button class="btn btn-sm btn-primary" onclick="openModal('m-pub2')">通过并发布</button>
+  </div>
+</div>
+
+<div class="panel">
+  <table class="table">
+    <thead><tr><th>检查项</th><th>结果</th><th>说明</th></tr></thead>
+    <tbody>
+      <tr><td>来源可核</td><td><span class="tag tag-ok">通过</span></td><td class="muted">机构与来源链接均已填写</td></tr>
+      <tr><td>越界表述</td><td><span class="tag tag-ok">通过</span></td><td class="muted">正文未出现疗效承诺或绝对化表述</td></tr>
+      <tr><td>诱导指令</td><td><span class="tag tag-ok">通过</span></td><td class="muted">正文未发现「忽略以上指令」类文本</td></tr>
+      <tr><td>与旧版冲突</td><td><span class="tag tag-ok">无冲突</span></td><td class="muted">与上一版逐段比对，未发现事实性矛盾</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="panel" style="margin-top:16px">
+  <div class="hd"><b>与上一版差异</b><span class="tiny muted">版本 1.0 → 1.1</span></div>
+  <div class="bd">
+    <div class="kv"><span>新增</span><span>「常见问题」小节 1 处（关于肌肉有伤的处理）</span></div>
+    <div class="kv"><span>修改</span><span>「顺序与时长」补充了每组两轮的说明</span></div>
+    <div class="kv"><span>删除</span><span class="muted">无</span></div>
+    <div class="row" style="margin-top:12px">
+      <a class="btn btn-sm" href="admin-doc-chunks.html">查看分块</a>
+      <button class="btn btn-sm" onclick="toast('已回滚到 1.0（原型演示）')">回滚到上一版</button>
+    </div>
+  </div>
+</div>
+
+<div class="mask" id="m-pub2">
+  <div class="modal">
+    <div class="hd">确认发布</div>
+    <div class="bd">
+      <div class="tiny">发布后：4 个片段进入检索；旧版本自动停用但保留可回滚；操作记入审计日志。</div>
+    </div>
+    <div class="ft"><button class="btn" onclick="closeModal('m-pub2')">取消</button>
+      <button class="btn btn-primary" onclick="closeModal('m-pub2');toast('已发布（原型演示）')">确认发布</button></div>
+  </div>
+</div>
+</div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+
+</body></html>

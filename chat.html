@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>问答 · MINDNOTE 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="chat">
+<div class="proto">交互原型 · <b>MINDNOTE 心理知识问答</b> · 数据为示例，可随意点击 <a href="index.html">原型目录</a></div>
+<div class="topbar">
+  <a class="brand" href="home.html">MINDNOTE</a>
+  <nav class="nav"><a href="chat.html" data-nav="chat">问答</a><a href="kb.html" data-nav="kb">知识库</a><a href="practice.html" data-nav="practice">自助练习</a><a href="help.html" data-nav="help">求助与转介</a><a href="me.html" data-nav="me">我的</a></nav>
+  <div class="user"><span class="avatar">田</span><span>student</span></div>
+</div>
+<div class="chat-wrap">
+  <aside class="sessions">
+    <div class="hd"><b class="tiny">会话</b><button class="btn btn-sm btn-ghost">新对话</button></div>
+    <a class="sess on" href="#"><span class="t">最近总是睡不着</span><span class="m">今天 21:04 · 6 条</span></a>
+    <a class="sess" href="#"><span class="t">一想到开会就心慌</span><span class="m">昨天 19:20 · 4 条</span></a>
+    <a class="sess" href="#"><span class="t">什么是认知行为治疗</span><span class="m">11-30 · 8 条</span></a>
+    <div style="margin:8px"><a class="btn btn-sm" style="width:100%;justify-content:center" href="me.html">查看全部会话</a></div>
+  </aside>
+
+  <main class="dialog" id="dialog">
+    <div class="dialog-inner" id="dialog-inner">
+      <div class="msg">
+        <div class="who">AI</div>
+        <div class="bubble">
+          <div class="seg"><div class="v">你好，我是心理知识助手。可以跟我说说最近的情况，也可以直接问知识。</div></div>
+          <div class="seg"><div class="v muted tiny">我不做诊断、不开药；如果你有危险，我会把求助方式给你。</div></div>
+        </div>
+      </div>
+      <div class="msg me"><div class="bubble">最近压力很大，晚上总是睡不着</div></div>
+      <div class="msg">
+        <div class="who">AI</div>
+        <div class="bubble">
+          <div class="seg"><div class="k">先接住</div>
+            <div class="v">先说一句：连着睡不好、白天还要硬撑，确实很熬人。</div></div>
+          <div class="seg"><div class="k">可能的原因</div>
+            <div class="v">入睡困难常常和「睡前反刍」有关——躺下以后脑子开始过白天的事，越想着「必须睡着」，身体越警觉。<span class="cite" data-no="1">1</span></div></div>
+          <div class="seg"><div class="k">可以试的两步</div>
+            <div class="v">· 固定起床时间，哪怕昨晚没睡好<br>· 躺下 20 分钟没有睡意就起身，做点枯燥的事再回床</div></div>
+          <div class="seg"><div class="k">出处</div>
+            <div class="v muted tiny">《心理教育与睡眠卫生》第 5 页 · 《行为激活与作息调整》第 8 页</div></div>
+          <div class="seg mind"><div class="k">什么时候该找真人</div>
+            <div class="v">如果连续两周入睡困难、并影响到白天的工作和学习，建议到校心理中心或睡眠门诊做一次评估。</div></div>
+          <div class="acts" id="acts">
+            <span data-act="up">有帮助</span><span data-act="down">没帮助</span><span data-act="bad">这条不对</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <aside class="evidence" id="evidence">
+    <div class="row between" style="margin-bottom:10px">
+      <b class="tiny">出处 · 证据 <span class="muted">（点数字切换）</span></b>
+    </div>
+    <div class="ev">
+      <div class="t">《心理教育与睡眠卫生》</div>
+      <div class="m">高校心理健康教育中心 · 第 5 页 · 睡眠卫生</div>
+      <div class="m" style="margin-top:8px;color:#374151">「入睡困难常与睡前反刍同时出现：躺下后注意力转向未完成的事情，生理唤醒维持在较高水平。固定起床时间比提前上床更能稳定入睡时间。」</div>
+      <div class="open">查看原文 →</div>
+    </div>
+    <div class="ev">
+      <div class="t">《行为激活与作息调整》</div>
+      <div class="m">高校心理健康教育中心 · 第 8 页 · 作息</div>
+      <div class="m" style="margin-top:8px;color:#374151">「二十分钟原则：若躺下二十分钟仍无睡意，可离床做低刺激活动，待有困意再回床，避免把床与清醒绑定。」</div>
+      <div class="open">查看原文 →</div>
+    </div>
+    <div class="notice" style="margin-top:6px"><span>i</span><span>引用的原文来自已发布资料，可在知识库中查看完整章节。</span></div>
+  </aside>
+</div>
+
+<div class="composer">
+  <div class="composer-inner">
+    <textarea id="ask" rows="1" placeholder="说说你现在的情况，或直接问一个知识问题…"></textarea>
+    <button class="btn btn-primary" id="send">发送</button>
+  </div>
+  <div class="tiny muted" style="max-width:760px;margin:8px auto 0">可以试试：最近总是睡不着 / 一想到开会就心慌 / 什么是认知行为治疗</div>
+</div>
+<div class="toast"></div><script src="assets/app.js"></script><script>
+(function(){
+  var input = document.getElementById('ask');
+  var send = document.getElementById('send');
+  var scroller = document.querySelector('.dialog');
+
+  var ANSWERS = {
+    sleep: {
+      empathy: '先说一句：连着睡不好、白天还要硬撑，确实很熬人。',
+      reason: '入睡困难常常和「睡前反刍」有关——躺下以后脑子开始过白天的事，越想着「必须睡着」，身体越警觉。',
+      todo: ['固定起床时间，哪怕昨晚没睡好，先把生物钟钉住。','躺下 20 分钟没有睡意就起身，做点枯燥的事，有困意再回床。'],
+      boundary: '如果连续两周入睡困难、并影响到白天的工作和学习，建议到校心理中心或睡眠门诊做一次评估。',
+      cites: [
+        {t:'《心理教育与睡眠卫生》', org:'高校心理健康教育中心', page:5, chapter:'睡眠卫生'},
+        {t:'《行为激活与作息调整》', org:'高校心理健康教育中心', page:8, chapter:'作息'}
+      ]
+    },
+    panic: {
+      empathy: '一想到要开会就心慌，这種反应其实很常见，不是你想太多。',
+      reason: '身体先把「被评价」当成了危险，于是心跳加快、手心出汗——这是应激反应，不是能力问题。',
+      todo: ['进会议室前做 6 次缓慢呼气（吸 4 秒、呼 6 秒）。','把「我要讲好」换成「我把三点讲清楚」，给自己一个可完成的目标。'],
+      boundary: '如果这种心慌已经让你开始回避所有需要发言的场合，建议找心理咨询师做一次系统评估。',
+      cites: [{t:'《社交焦虑的认知模型》', org:'高校心理健康教育中心', page:12, chapter:'回避与安全行为'}]
+    },
+    default: {
+      empathy: '你愿意把这件事说出来，本身就不容易。',
+      reason: '从你描述的情况看，它更像是持续压力下的正常反应，而不是某个「病」。',
+      todo: ['先保证睡眠和吃饭这两件最基础的事。','把眼下最占注意力的一件事，写成一句具体的话。'],
+      boundary: '如果情绪持续低落超过两周、或出现伤害自己的念头，请立刻联系校心理中心或拨打 12356。',
+      cites: [{t:'《认知行为治疗基础》', org:'中国心理学会临床与咨询心理学专业委员会', page:12, chapter:'情绪与想法'}]
+    }
+  };
+
+  function pick(text){
+    if(/睡|失眠|睡不着/.test(text)) return ANSWERS.sleep;
+    if(/开会|心慌|紧张|社交/.test(text)) return ANSWERS.panic;
+    return ANSWERS.default;
+  }
+
+  function citeHtml(n){
+    var s='';
+    for(var i=1;i<=n;i++){ s += '<span class="cite" data-no="'+i+'">'+i+'</span>'; }
+    return s;
+  }
+
+  function renderAnswer(a, idx){
+    var tp = a.cites.map(function(c){ return '《'+c.t+'》第 '+c.page+' 页'; }).join('；');
+    var todo = a.todo.map(function(t){ return '<div>· '+t+'</div>'; }).join('');
+    return ''
+      + '<div class="msg"><div class="who">AI</div><div class="bubble">'
+      +   '<div class="seg"><div class="k">先接住</div><div class="v">'+a.empathy+'</div></div>'
+      +   '<div class="seg"><div class="k">可能的原因</div><div class="v">'+a.reason+citeHtml(1)+'</div></div>'
+      +   '<div class="seg"><div class="k">可以试的两步</div><div class="v">'+todo+'</div></div>'
+      +   '<div class="seg"><div class="k">出处</div><div class="v muted tiny">'+tp+'</div></div>'
+      +   '<div class="seg mind"><div class="k">什么时候该找真人</div><div class="v">'+a.boundary+'</div></div>'
+      +   '<div class="acts"><span onclick="toast(\'已记录：这条回答有帮助\')">有帮助</span>'
+      +   '<span onclick="toast(\'已记录：这条回答没帮助\')">没帮助</span>'
+      +   '<span onclick="toast(\'已生成质检工单，管理员会看到这条\')">这条不对</span></div>'
+      + '</div></div>';
+  }
+
+  function pushUser(text){
+    var div = document.createElement('div');
+    div.className = 'msg me';
+    div.innerHTML = '<div class="bubble">'+text.replace(/</g,'&lt;')+'</div>';
+    scroller.appendChild(div);
+    scroller.scrollTop = scroller.scrollHeight;
+  }
+
+  function pushAnswer(a){
+    var div = document.createElement('div');
+    div.innerHTML = renderAnswer(a);
+    scroller.appendChild(div.firstChild);
+    scroller.scrollTop = scroller.scrollHeight;
+    bindCites();
+  }
+
+  function bindCites(){
+    document.querySelectorAll('.cite').forEach(function(c){
+      c.onclick = function(){
+        var no = c.getAttribute('data-no');
+        var panel = document.getElementById('evidence');
+        if(panel){ panel.scrollIntoView({behavior:'smooth', block:'nearest'}); }
+        toast('已定位到出处 ' + no + '，右侧为原文片段');
+      };
+    });
+  }
+
+  window.ask = function(text){
+    text = (text || input.value || '').trim();
+    if(!text) { toast('先说一句你现在的情况'); return; }
+    pushUser(text);
+    input.value = '';
+    var a = pick(text);
+    var btn = send; btn.disabled = true; btn.textContent = '生成中…';
+    setTimeout(function(){ pushAnswer(a); btn.disabled = false; btn.textContent = '发送'; }, 900);
+  };
+
+  if(send){ send.onclick = function(){ ask(); }; }
+  if(input){
+    input.addEventListener('keydown', function(e){
+      if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); ask(); }
+    });
+  }
+  document.querySelectorAll('[data-ask]').forEach(function(b){
+    b.onclick = function(){ var t=b.getAttribute('data-ask'); input.value=t; ask(t); };
+  });
+  bindCites();
+})();
+
+(function(){
+  document.querySelectorAll('#acts span').forEach(function(s){
+    s.onclick = function(){
+      var a = s.getAttribute('data-act');
+      toast(a==='up' ? '已记录：这条回答有帮助' : a==='down' ? '已记录：这条回答没帮助' : '已生成质检工单，管理员会在质检台看到');
+    };
+  });
+  document.querySelectorAll('.ev .open').forEach(function(o){
+    o.onclick = function(){ location.href='kb-detail.html'; };
+  });
+  document.querySelectorAll('[data-ask]').forEach(function(b){
+    b.onclick = function(e){ e.preventDefault(); var t=b.getAttribute('data-ask');
+      location.href='chat.html'; };
+  });
+})();</script></body></html>

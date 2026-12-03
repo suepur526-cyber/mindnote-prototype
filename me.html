@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>我的 · MINDNOTE 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="me">
+<div class="proto">交互原型 · <b>MINDNOTE 心理知识问答</b> · 数据为示例，可随意点击 <a href="index.html">原型目录</a></div>
+<div class="topbar">
+  <a class="brand" href="home.html">MINDNOTE</a>
+  <nav class="nav"><a href="chat.html" data-nav="chat">问答</a><a href="kb.html" data-nav="kb">知识库</a><a href="practice.html" data-nav="practice">自助练习</a><a href="help.html" data-nav="help">求助与转介</a><a href="me.html" data-nav="me">我的</a></nav>
+  <div class="user"><span class="avatar">田</span><span>student</span></div>
+</div>
+<div class="page">
+  <div class="h-sec" style="font-size:22px">我的</div>
+  <div class="h-sub">账号、额度、隐私与数据都在这一页处理。</div>
+
+  <div class="me-grid" style="margin-top:16px">
+    <div class="card card-pad">
+      <div class="row between"><div><div style="font-weight:700">student</div>
+        <div class="tiny muted">学生账号 · 2026-11-02 注册</div></div>
+        <span class="tag tag-ok">正常</span></div>
+      <div style="margin-top:14px">
+        <div class="kv"><span class="muted">今日问答</span><b class="num">18 / 30</b></div>
+        <div class="kv"><span class="muted">本月练习</span><b class="num">6 次</b></div>
+        <div class="kv"><span class="muted">收藏的资料</span><b class="num">12 条</b></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-sm" onclick="toast('修改口令（原型演示）')">修改口令</button>
+        <button class="btn btn-sm" onclick="toast('已退出（原型演示）')">退出登录</button>
+      </div>
+    </div>
+
+    <div class="card card-pad">
+      <div style="font-weight:700">隐私与数据</div>
+      <div class="tiny muted" style="margin-top:4px">练习原文默认不保存，只记录字数与情绪分。</div>
+      <div style="margin-top:12px">
+        <div class="kv"><span class="muted">练习原文</span><span class="tag">未保存</span></div>
+        <div class="kv"><span class="muted">对话内容</span><span>仅本人可见，可随时删除</span></div>
+        <div class="kv"><span class="muted">日志</span><span>不含练习正文</span></div>
+      </div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn btn-sm" onclick="toast('已打包导出（原型演示）')">导出我的数据</button>
+        <button class="btn btn-sm" onclick="toast('需要二次确认后删除（原型演示）')">申请删除数据</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:16px;overflow:hidden">
+    <div class="panel"><div class="hd"><b>我的会话</b>
+      <button class="btn btn-sm" onclick="toast('已清空历史（原型演示）')">清空全部</button></div></div>
+    <table class="table">
+      <thead><tr><th>标题</th><th>条数</th><th>最近</th><th class="right">操作</th></tr></thead>
+      <tbody>
+        <tr><td>最近总是睡不着</td><td class="num">6</td><td class="muted">今天 21:04</td>
+          <td class="right"><a class="btn btn-sm" href="chat.html">打开</a>
+          <button class="btn btn-sm" onclick="toast('已删除（原型演示）')">删除</button></td></tr>
+        <tr><td>一想到开会就心慌</td><td class="num">4</td><td class="muted">昨天 19:20</td>
+          <td class="right"><a class="btn btn-sm" href="chat.html">打开</a>
+          <button class="btn btn-sm" onclick="toast('已删除（原型演示）')">删除</button></td></tr>
+        <tr><td>什么是认知行为治疗</td><td class="num">8</td><td class="muted">11-30</td>
+          <td class="right"><a class="btn btn-sm" href="chat.html">打开</a>
+          <button class="btn btn-sm" onclick="toast('已删除（原型演示）')">删除</button></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<div class="toast"></div><script src="assets/app.js"></script></body></html>

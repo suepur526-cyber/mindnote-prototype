@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>资料与知识 · MINDNOTE 管理端原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="docs">
+<div class="admin">
+  <aside class="side">
+    <div class="brand">MINDNOTE</div>
+    <div class="grp">知识治理</div>
+    <a href="admin-dashboard.html" data-nav="dashboard">数据看板</a><a href="admin-docs.html" data-nav="docs">资料与知识</a><a href="admin-review.html" data-nav="review">问答质检</a><a href="admin-rules.html" data-nav="rules">规则与模板</a><a href="admin-audit.html" data-nav="audit">审计日志</a>
+    <div class="foot">管理端 · 演示环境</div>
+  </aside>
+  <div class="body">
+    <div class="crumb">管理端 / <b>资料与知识</b></div>
+    <div class="admin-main">
+<div class="row between" style="margin-bottom:16px">
+  <div><div class="h-sec">资料与知识</div><div class="h-sub">登记 → 解析 → 审核 → 发布；未发布内容不参与回答。</div></div>
+  <a class="btn btn-primary" href="admin-doc-new.html">登记新资料</a>
+</div>
+
+<div class="panel">
+  <div class="bd" style="padding-bottom:6px">
+    <div class="filters">
+      <input class="input" placeholder="搜索标题 / 机构">
+      <select class="select"><option>全部状态</option><option>已发布</option><option>待审核</option><option>已停用</option></select>
+      <select class="select"><option>全部主题</option><option>原理</option><option>方法</option><option>练习</option><option>边界</option></select>
+      <button class="btn btn-sm" onclick="toast('已筛选（原型演示）')">筛选</button>
+    </div>
+  </div>
+  <table class="table">
+    <thead><tr><th>资料</th><th>机构</th><th>主题</th><th>版本</th><th>片段</th><th>发布时间</th><th>状态</th><th class="right">操作</th></tr></thead>
+    <tbody><tr><td>《心理教育与睡眠卫生》</td><td class="muted">高校心理健康教育中心</td><td><span class="tag">原理</span></td><td class="num">1.2</td><td class="num">9</td><td class="muted num">2026-11-18</td><td><span class="tag tag-ok">已发布</span></td><td class="right"><a class="btn btn-sm" href="admin-doc-chunks.html">分块</a><button class="btn btn-sm" onclick="toast('已停用，旧版本保留（原型演示）')">停用</button></td></tr><tr><td>《社交焦虑的认知模型》</td><td class="muted">高校心理健康教育中心</td><td><span class="tag">方法</span></td><td class="num">1.0</td><td class="num">8</td><td class="muted num">2026-11-12</td><td><span class="tag tag-ok">已发布</span></td><td class="right"><a class="btn btn-sm" href="admin-doc-chunks.html">分块</a><button class="btn btn-sm" onclick="toast('已停用，旧版本保留（原型演示）')">停用</button></td></tr><tr><td>《七步思维记录》</td><td class="muted">高校心理健康教育中心</td><td><span class="tag">练习</span></td><td class="num">1.1</td><td class="num">7</td><td class="muted num">2026-11-10</td><td><span class="tag tag-ok">已发布</span></td><td class="right"><a class="btn btn-sm" href="admin-doc-chunks.html">分块</a><button class="btn btn-sm" onclick="toast('已停用，旧版本保留（原型演示）')">停用</button></td></tr><tr><td>《治疗边界与转介》</td><td class="muted">校医院心理门诊</td><td><span class="tag">边界</span></td><td class="num">1.0</td><td class="num">5</td><td class="muted num">2026-11-05</td><td><span class="tag tag-ok">已发布</span></td><td class="right"><a class="btn btn-sm" href="admin-doc-chunks.html">分块</a><button class="btn btn-sm" onclick="toast('已停用，旧版本保留（原型演示）')">停用</button></td></tr><tr><td>《睡前放松练习》</td><td class="muted">高校心理健康教育中心</td><td><span class="tag">练习</span></td><td class="num">0.1</td><td class="num">4</td><td class="muted num">2026-12-01</td><td><span class="tag tag-wait">待审核</span></td><td class="right"><a class="btn btn-sm" href="admin-doc-chunks.html">分块</a><a class="btn btn-sm btn-primary" href="admin-doc-precheck.html">审核发布</a></td></tr></tbody>
+  </table>
+</div>
+
+<div class="notice" style="margin-top:16px"><span>i</span>
+  <span>发布后旧版本自动停用但保留，可对比差异、可回滚；所有操作记入日志。</span></div>
+
+<div class="mask" id="m-new">
+  <div class="modal">
+    <div class="hd">登记新资料</div>
+    <div class="bd">
+      <div class="label">资料标题</div><input class="input" placeholder="例如：睡前放松练习">
+      <div class="label" style="margin-top:12px">来源机构</div><input class="input" placeholder="例如：高校心理健康教育中心">
+      <div class="label" style="margin-top:12px">来源链接</div><input class="input" placeholder="https://">
+      <div class="row" style="margin-top:12px">
+        <div style="flex:1"><div class="label">主题</div>
+          <select class="select"><option>原理</option><option>方法</option><option>练习</option><option>边界</option></select></div>
+        <div style="flex:1"><div class="label">文件</div>
+          <button class="btn" style="width:100%" onclick="toast('选择文件（原型演示）')">上传 PDF / DOCX / TXT</button></div>
+      </div>
+    </div>
+    <div class="ft"><button class="btn" onclick="closeModal('m-new')">取消</button>
+      <button class="btn btn-primary" onclick="closeModal('m-new');toast('已提交，进入解析与审核队列')">提交</button></div>
+  </div>
+</div>
+
+<div class="mask" id="m-pub">
+  <div class="modal">
+    <div class="hd">审核发布 · 《睡前放松练习》</div>
+    <div class="bd">
+      <div class="kv"><span>来源可核</span><span class="tag tag-ok">通过</span></div>
+      <div class="kv"><span>越界表述</span><span class="tag tag-ok">通过</span></div>
+      <div class="kv"><span>诱导指令</span><span class="tag tag-ok">通过</span></div>
+      <div class="kv"><span>与旧版冲突</span><span class="tag tag-ok">无冲突</span></div>
+      <div class="tiny muted" style="margin-top:10px">发布后该资料的 4 个片段进入检索，旧版本自动停用但保留。</div>
+    </div>
+    <div class="ft"><button class="btn" onclick="closeModal('m-pub')">取消</button>
+      <button class="btn btn-primary" onclick="closeModal('m-pub');toast('已发布，旧版本已停用（原型演示）')">确认发布</button></div>
+  </div>
+</div>
+</div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+
+</body></html>

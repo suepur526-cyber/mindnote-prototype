@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>登录 · MINDNOTE 原型</title><link rel="stylesheet" href="assets/app.css"></head>
+<body data-page="login">
+<div class="proto">交互原型 · <b>MINDNOTE</b> · 点「进入」即可</div>
+<div class="login-wrap">
+  <div class="login">
+    <div class="brand">MINDNOTE</div>
+    <div class="tiny muted" style="margin-top:4px">心理治疗知识问答系统 · 原型演示</div>
+    <div class="tabs">
+      <button class="on" id="t-stu">学生</button>
+      <button id="t-adm">管理员</button>
+    </div>
+    <div class="label">账号</div>
+    <input class="input" id="acc" value="student">
+    <div class="label" style="margin-top:12px">口令</div>
+    <input class="input" type="password" id="pwd" value="student123">
+    <button class="btn btn-primary btn-lg" style="width:100%;margin-top:18px" id="go">进入</button>
+    <div class="tiny muted" style="margin-top:12px">原型里不做校验，点「进入」直接跳转。
+      <a href="register.html" style="color:var(--green-d)">注册新账号</a></div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+<script>
+(function(){
+  var stu = document.getElementById('t-stu'), adm = document.getElementById('t-adm');
+  var acc = document.getElementById('acc'), pwd = document.getElementById('pwd'), go = document.getElementById('go');
+  var role = 'student';
+  stu.onclick = function(){ role='student'; stu.classList.add('on'); adm.classList.remove('on');
+    acc.value='student'; pwd.value='student123'; go.textContent='进入'; };
+  adm.onclick = function(){ role='admin'; adm.classList.add('on'); stu.classList.remove('on');
+    acc.value='admin'; pwd.value='admin123'; go.textContent='登录管理端'; };
+  go.onclick = function(){ location.href = (role==='admin') ? 'admin-dashboard.html' : 'home.html'; };
+})();
+</script>
+</body></html>

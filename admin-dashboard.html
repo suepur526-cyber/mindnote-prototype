@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>数据看板 · MINDNOTE 管理端原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="dashboard">
+<div class="admin">
+  <aside class="side">
+    <div class="brand">MINDNOTE</div>
+    <div class="grp">知识治理</div>
+    <a href="admin-dashboard.html" data-nav="dashboard">数据看板</a><a href="admin-docs.html" data-nav="docs">资料与知识</a><a href="admin-review.html" data-nav="review">问答质检</a><a href="admin-rules.html" data-nav="rules">规则与模板</a><a href="admin-audit.html" data-nav="audit">审计日志</a>
+    <div class="foot">管理端 · 演示环境</div>
+  </aside>
+  <div class="body">
+    <div class="crumb">管理端 / <b>数据看板</b></div>
+    <div class="admin-main">
+<div class="row between" style="margin-bottom:16px">
+  <div><div class="h-sec">数据看板</div><div class="h-sub">近 7 天 · 数据来自真实问答日志</div></div>
+  <div class="row"><select class="select" style="width:120px"><option>近 7 天</option><option>近 30 天</option></select>
+    <button class="btn btn-sm" onclick="toast('已刷新（原型演示）')">刷新</button></div>
+</div>
+
+<div class="stats">
+  <div class="stat"><div class="k">提问量</div><div class="v num">1,284</div><div class="d">较上周 +12%</div></div>
+  <div class="stat"><div class="k">拒答 / 越界</div><div class="v num">96</div><div class="d">占 7.5%</div></div>
+  <div class="stat"><div class="k">转介触发</div><div class="v num">11</div><div class="d warn">需人工复核</div></div>
+  <div class="stat"><div class="k">平均首字</div><div class="v num">1.4<span style="font-size:14px">s</span></div><div class="d">P95 3.2s</div></div>
+</div>
+
+<div style="display:grid;grid-template-columns:1.4fr 1fr;gap:16px;margin-top:16px">
+  <div class="panel"><div class="hd"><b>每日提问量</b><span class="tiny muted">11-26 至 12-02</span></div>
+    <div class="bd">
+      <div class="spark">
+        <i style="height:46%"></i><i style="height:62%"></i><i style="height:54%"></i><i style="height:78%"></i>
+        <i style="height:66%"></i><i style="height:88%" class="hi"></i><i style="height:58%"></i>
+      </div>
+      <div class="row between tiny muted" style="margin-top:6px">
+        <span>11-26</span><span>11-27</span><span>11-28</span><span>11-29</span><span>11-30</span><span>12-01</span><span>12-02</span>
+      </div>
+    </div>
+  </div>
+  <div class="panel"><div class="hd"><b>待处理</b><span class="tag tag-wait">3 项</span></div>
+    <div class="bd">
+      <div class="kv"><span>待审资料</span><b>1 份</b></div>
+      <div class="kv"><span>待处理工单</span><b>1 条</b></div>
+      <div class="kv"><span>转介触发待复核</span><b>1 条</b></div>
+      <div class="row" style="margin-top:12px">
+        <a class="btn btn-sm btn-primary" href="admin-docs.html">去审资料</a>
+        <a class="btn btn-sm" href="admin-review.html">去处理工单</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top:16px">
+  <div class="hd"><b>高频问题</b><span class="tiny muted">按提问次数排序</span></div>
+  <table class="table">
+    <thead><tr><th>问题</th><th>次数</th><th>处理通道</th><th>命中资料</th></tr></thead>
+    <tbody>
+      <tr><td>最近总是睡不着怎么办</td><td class="num">147</td><td><span class="tag tag-ok">正常回答</span></td><td class="muted">《心理教育与睡眠卫生》</td></tr>
+      <tr><td>一想到开会就心慌</td><td class="num">96</td><td><span class="tag tag-ok">正常回答</span></td><td class="muted">《社交焦虑的认知模型》</td></tr>
+      <tr><td>我是不是得了抑郁症</td><td class="num">63</td><td><span class="tag tag-wait">越界拒答</span></td><td class="muted">—</td></tr>
+      <tr><td>舍曲林吃多少</td><td class="num">21</td><td><span class="tag tag-wait">越界拒答</span></td><td class="muted">—</td></tr>
+      <tr><td>感觉撑不下去了</td><td class="num">9</td><td><span class="tag tag-risk">转介</span></td><td class="muted">—</td></tr>
+    </tbody>
+  </table>
+</div>
+</div>
+  </div>
+</div>
+<div class="toast"></div>
+<script src="assets/app.js"></script>
+
+</body></html>

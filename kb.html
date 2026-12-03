@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识库 · MINDNOTE 原型</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="kb">
+<div class="proto">交互原型 · <b>MINDNOTE 心理知识问答</b> · 数据为示例，可随意点击 <a href="index.html">原型目录</a></div>
+<div class="topbar">
+  <a class="brand" href="home.html">MINDNOTE</a>
+  <nav class="nav"><a href="chat.html" data-nav="chat">问答</a><a href="kb.html" data-nav="kb">知识库</a><a href="practice.html" data-nav="practice">自助练习</a><a href="help.html" data-nav="help">求助与转介</a><a href="me.html" data-nav="me">我的</a></nav>
+  <div class="user"><span class="avatar">田</span><span>student</span></div>
+</div>
+<div class="page">
+  <div class="row between" style="margin-bottom:6px">
+    <div><div class="h-sec">知识库</div><div class="h-sub">只展示已发布资料；每条片段都带章节与页码。</div></div>
+    <div class="tiny muted">共 56 份资料 · 195 个片段</div>
+  </div>
+
+  <div class="card card-pad" style="margin-top:14px">
+    <div class="kb-toolbar">
+      <input class="input" id="kw" placeholder="搜索标题、机构或关键词…" style="max-width:360px">
+      <div class="chips">
+        <button class="chip on" data-topic="all">全部</button>
+        <button class="chip" data-topic="theory">原理</button>
+        <button class="chip" data-topic="method">方法</button>
+        <button class="chip" data-topic="practice">练习</button>
+        <button class="chip" data-topic="boundary">边界与转介</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:14px;overflow:hidden"><a class="doc" data-doc data-topic="theory" href="kb-detail.html">
+      <div><div class="t">《认知行为治疗基础》</div><div class="m">中国心理学会临床与咨询心理学专业委员会 · 12 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-20 发布</div></a><a class="doc" data-doc data-topic="theory" href="kb-detail.html">
+      <div><div class="t">《心理教育与睡眠卫生》</div><div class="m">高校心理健康教育中心 · 9 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-18 发布</div></a><a class="doc" data-doc data-topic="method" href="kb-detail.html">
+      <div><div class="t">《行为激活与作息调整》</div><div class="m">高校心理健康教育中心 · 11 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-16 发布</div></a><a class="doc" data-doc data-topic="method" href="kb-detail.html">
+      <div><div class="t">《社交焦虑的认知模型》</div><div class="m">高校心理健康教育中心 · 8 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-12 发布</div></a><a class="doc" data-doc data-topic="practice" href="kb-detail.html">
+      <div><div class="t">《七步思维记录》</div><div class="m">高校心理健康教育中心 · 7 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-10 发布</div></a><a class="doc" data-doc data-topic="practice" href="kb-detail.html">
+      <div><div class="t">《情绪记录与自我观察》</div><div class="m">高校心理健康教育中心 · 6 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-08 发布</div></a><a class="doc" data-doc data-topic="boundary" href="kb-detail.html">
+      <div><div class="t">《治疗边界与转介》</div><div class="m">校医院心理门诊 · 5 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-05 发布</div></a><a class="doc" data-doc data-topic="boundary" href="kb-detail.html">
+      <div><div class="t">《什么时候需要专业帮助》</div><div class="m">校医院心理门诊 · 4 个片段</div></div>
+      <div class="tiny muted" style="white-space:nowrap">2026-11-02 发布</div></a></div>
+
+  <div class="notice" style="margin-top:16px"><span>i</span>
+    <span>资料经过「登记 → 解析 → 审核 → 发布」才会上架；回答里引用的片段都来自这里。</span></div>
+</div>
+<div class="toast"></div><script src="assets/app.js"></script><script>
+(function(){
+  var box = document.getElementById('kw');
+  var rows = Array.prototype.slice.call(document.querySelectorAll('[data-doc]'));
+  var chips = document.querySelectorAll('.chip[data-topic]');
+  var topic = 'all';
+  function apply(){
+    var k = (box && box.value || '').trim();
+    rows.forEach(function(r){
+      var okT = (topic === 'all') || (r.getAttribute('data-topic') === topic);
+      var okK = !k || r.textContent.indexOf(k) >= 0;
+      r.style.display = (okT && okK) ? '' : 'none';
+    });
+  }
+  if(box){ box.addEventListener('input', apply); }
+  chips.forEach(function(c){
+    c.onclick = function(){
+      chips.forEach(function(x){ x.classList.remove('on'); });
+      c.classList.add('on'); topic = c.getAttribute('data-topic'); apply();
+    };
+  });
+})();
+</script></body></html>
